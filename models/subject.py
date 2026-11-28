@@ -13,7 +13,7 @@ class SubjectModel(db.Model):
     # Many to One: many subjects belong to one teacher
     teacher = db.relationship("TeacherModel", back_populates="subjects")
 
-    student = db.relationship(
+    students = db.relationship(
         "StudentModel", back_populates="subjects",
         secondary=EnrollmentModel.__table__
     )

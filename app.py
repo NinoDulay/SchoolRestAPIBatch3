@@ -18,7 +18,26 @@ from resources.user import blp as UserBlueprint
 
 def create_app(db_url=None):
     app = Flask(__name__)
-    CORS(app)
+    CORS(
+        app,
+        resources={
+            r"/*": {
+                "origins": "*",
+                "allow_headers": [
+                    "Content-Type",
+                    "Authorization"
+                ],
+                "methods": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "PATCH",
+                    "DELETE",
+                    "OPTIONS"
+                ]
+            }
+        }
+    )
     # SETTINGS
     app.config["PROPAGATE_EXCEPTIONS"] = True
     app.config["API_TITLE"] = "School REST API - AltSys Academy"
